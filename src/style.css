@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body{font-family:'Plus Jakarta Sans',sans-serif;background:#080f3d;color:#e8ecff}
+.grad{background:linear-gradient(120deg,#2d5bff,#a855f7 55%,#ff4fa3)}
+.gtext{background:linear-gradient(100deg,#7aa2ff,#ff7ac0);-webkit-background-clip:text;color:transparent}
+.glass{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(14px)}
+.rv{opacity:0;transform:translateY(24px);transition:.7s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+.card{transition:transform .35s,opacity .35s,box-shadow .35s}.card.hide{display:none}
+.card:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 18px 40px -12px #ff4fa3aa}
+.chip{transition:.25s}.chip.on{background:linear-gradient(120deg,#2d5bff,#ff4fa3);border-color:transparent;color:#fff}
+.tilt{transform-style:preserve-3d;transition:transform .15s}
+.ring{background:conic-gradient(from 0deg,#2d5bff,#ff4fa3,#a855f7,#2d5bff);animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fl{50%{transform:translateY(-14px)}}.fl{animation:fl 6s ease-in-out infinite}
+.hl{animation:hl 1.2s .2s both}@keyframes hl{from{opacity:0;letter-spacing:.3em;filter:blur(8px)}}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #ff7ac0;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* splash */
+#splash .sp-t,#splash .sp-b{background:linear-gradient(160deg,#080f3d 0%,#16268f 55%,#7b2fbf 100%);background-size:100% 200%}
+#splash .sp-t{background-position:top}#splash .sp-b{background-position:bottom}
+.sb{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);border-radius:50%;background:var(--c);filter:blur(80px);opacity:.35;transform:translate(-50%,-50%);animation:fl 9s ease-in-out infinite}
+.sr{stroke-dasharray:1;stroke-dashoffset:1;animation:sr 1.7s .2s cubic-bezier(.4,0,.2,1) forwards}@keyframes sr{to{stroke-dashoffset:0}}
+.orb{animation:spin 3s linear infinite;opacity:0;animation:spin 3s linear infinite,sf .5s .3s forwards}@keyframes sf{to{opacity:1}}
+.slg{animation:slg 1s .6s cubic-bezier(.2,1.2,.3,1) both}@keyframes slg{from{opacity:0;transform:scale(.4) rotate(-12deg);filter:blur(10px)}}
+.sl{display:inline-block;opacity:0;animation:sl .7s calc(1.7s + var(--i)*.035s) cubic-bezier(.2,.8,.2,1) forwards}@keyframes sl{from{transform:translateY(60%) rotateX(-80deg)}to{opacity:1;transform:none}}
+.stag{opacity:0;animation:stg .9s 2.8s ease-out forwards}@keyframes stg{from{transform:translateY(12px);letter-spacing:.3em}to{opacity:1;transform:none}}
+.spg{opacity:0;animation:sf .6s 1.2s forwards}
+#splash .sc{transition:opacity .5s,transform .5s}
+#splash.out .sc,#splash.out #skip{opacity:0;transform:scale(1.12);pointer-events:none}
+#splash.out .sp-t{transform:translateY(-101%);transition:transform 1s .45s cubic-bezier(.77,0,.18,1)}
+#splash.out .sp-b{transform:translateY(101%);transition:transform 1s .45s cubic-bezier(.77,0,.18,1)}
+body:not(.ready) .hl{animation-play-state:paused}
+/* flip cards */
+.flipc{perspective:1400px;cursor:pointer;border-radius:1.5rem}
+.fi{display:grid;height:100%;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.45,.1,.2,1)}
+.flipc.open .fi{transform:rotateY(180deg)}
+.ff{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.bk{transform:rotateY(180deg)}
+.flipc:hover:not(.open) .fi{transform:rotateY(8deg)}
+.flipc:hover .fr{box-shadow:0 0 40px -8px #ff4fa3aa}
+/* 7 layers */
+.py{display:block;width:100%;height:3.6rem;margin-bottom:.4rem;font-family:Sora,sans-serif;font-weight:700;letter-spacing:.04em;cursor:pointer;opacity:0;transform:translateY(40px)}
+.rvx.in .py{opacity:1;transform:none;transition:opacity .6s var(--d),transform .7s var(--d) cubic-bezier(.2,.8,.2,1),filter .25s 0s}
+.py:hover,.py:focus-visible{filter:brightness(1.18) saturate(1.2)}
+.py.sel{filter:brightness(1.22);box-shadow:inset 0 0 0 3px #fff}
+@media(min-width:640px){.py{height:4.2rem;font-size:1.05rem}}
+@media(prefers-reduced-motion:reduce){#splash{display:none}.py{opacity:1;transform:none}}
+
+/* social icons (hero) */
+.soc{--g:#fff;--c:#fff;position:relative;width:3.4rem;height:3.4rem;border-radius:1.1rem;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(12px);transition:transform .4s cubic-bezier(.2,1.4,.4,1),box-shadow .35s,border-color .35s;animation:socin .8s calc(.15s + var(--d)) cubic-bezier(.2,1.4,.4,1) both}
+.soc::before{content:'';position:absolute;inset:0;border-radius:inherit;background:var(--g);opacity:0;transition:opacity .35s}
+.soc-rg{position:absolute;inset:-7px;border-radius:1.4rem;border:2px solid var(--c);opacity:0;transform:scale(.8);transition:opacity .4s,transform .4s cubic-bezier(.2,1.4,.4,1)}
+.soc svg{position:relative;width:1.55rem;height:1.55rem;transition:transform .45s cubic-bezier(.2,1.4,.4,1)}
+.soc:hover,.soc:focus-visible{transform:translateY(-9px) scale(1.1) rotate(-5deg);box-shadow:0 16px 32px -8px var(--c);border-color:transparent}
+.soc:hover::before,.soc:focus-visible::before{opacity:1}
+.soc:hover .soc-rg,.soc:focus-visible .soc-rg{opacity:.65;transform:scale(1)}
+.soc:hover svg,.soc:focus-visible svg{transform:scale(1.18) rotate(5deg)}
+.soc:active{transform:translateY(-3px) scale(.96)}
+.soc .tip{position:absolute;top:calc(100% + 14px);left:50%;transform:translate(-50%,-6px);padding:.2rem .65rem;border-radius:999px;background:#fff;color:#080f3d;font-size:.72rem;font-weight:600;white-space:nowrap;opacity:0;pointer-events:none;transition:.25s}
+.soc:hover .tip,.soc:focus-visible .tip{opacity:1;transform:translate(-50%,0)}
+.soc-ig{--g:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);--c:#d62976}
+.soc-tt{--g:linear-gradient(135deg,#25f4ee,#161616 48%,#fe2c55);--c:#fe2c55}
+.soc-yt{--g:#ff0033;--c:#ff0033}
+.soc-li{--g:linear-gradient(135deg,#0a66c2,#378fe9);--c:#2d8cf0}
+.soc-line{width:3rem;height:2px;border-radius:2px;background:linear-gradient(90deg,#5b8cff,#ff4fa3);transform-origin:left;animation:socln 1s .2s ease-out both}
+@keyframes socin{from{opacity:0;transform:translateY(26px) scale(.4) rotate(-20deg)}}
+@keyframes socln{from{transform:scaleX(0)}}
+body:not(.ready) .soc,body:not(.ready) .soc-line{animation-play-state:paused}
